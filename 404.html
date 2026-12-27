@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page missed | Regrasp</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF4A1C">
+<style>
+/* Self-contained: GitHub Pages shows this file at any address, so relative paths can't be trusted. */
+@font-face { font-family: "Stack Sans Notch"; src: url(/regrasp/assets/fonts/stack-sans-notch-latin-wght-normal.woff2) format("woff2"), url(/assets/fonts/stack-sans-notch-latin-wght-normal.woff2) format("woff2"); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: "Stack Sans Text"; src: url(/regrasp/assets/fonts/stack-sans-text-latin-wght-normal.woff2) format("woff2"), url(/assets/fonts/stack-sans-text-latin-wght-normal.woff2) format("woff2"); font-weight: 200 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100svh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 40px; padding: 32px clamp(20px, 6vw, 110px); background: #FF4A1C; color: #14161B; font: 400 1.25rem/1.45 "Stack Sans Text", "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+h1 { font: 600 clamp(3.4rem, 9.5vw, 9.5rem)/.93 "Stack Sans Notch", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.045em; max-width: 5em; }
+p { margin: 26px 0 34px; max-width: 24em; }
+a { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 12px; background: #14161B; color: #F6F7F4; font-weight: 500; font-size: 1.0625rem; text-decoration: none; }
+a:hover, a:focus-visible { background: #1F3DFF; }
+a:focus-visible { outline: 3px solid #14161B; outline-offset: 4px; }
+svg { width: min(100%, 460px); overflow: visible; justify-self: center; }
+rect { transform-box: fill-box; transform-origin: 50% 50%; transform: translate(-20px, 15px) rotate(-31deg); fill: #FFC21A; transition: transform .6s cubic-bezier(.3, 1.35, .45, 1), fill 0s .1s; }
+body:has(a:hover) rect, body:has(a:focus-visible) rect { transform: none; fill: #1F3DFF; }
+@media (max-width: 760px) { body { grid-template-columns: 1fr; align-content: center; } svg { order: -1; width: 210px; justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { rect { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>This page missed</h1>
+  <p>There’s nothing at this address. The home page is a good place to try again.</p>
+  <a id="home" href="/regrasp/">Second try</a>
+</main>
+<svg viewBox="0 0 64 74" aria-hidden="true"><path fill="#14161B" d="M26 3h12v8.500L56.5 21a5 5 0 0 1 2.500 4.300V46a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V28.500L32 20 16 28.500V46a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V25.300A5 5 0 0 1 7.500 21L26 11.500z"/><rect x="19.4" y="33.5" width="25.2" height="25.2" rx="2.5"/></svg>
+<script>if (!location.pathname.startsWith('/regrasp/')) document.getElementById('home').href = '/';</script>
+</body>
+</html>

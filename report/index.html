@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample report: mug to shelf, two arms | Regrasp</title>
+<meta name="description" content="What a Regrasp report looks like: where a policy breaks, why it missed, what we recorded, and a blind re-test.">
+<meta name="theme-color" content="#E6E7E4">
+<link rel="canonical" href="https://kevinwangwkw.github.io/regrasp/report/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sample report: mug to shelf, two arms">
+<meta property="og:description" content="Where a policy breaks, why it missed, what we recorded, and a blind re-test.">
+<meta property="og:url" content="https://kevinwangwkw.github.io/regrasp/report/">
+<meta property="og:image" content="https://kevinwangwkw.github.io/regrasp/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="preload" href="../assets/fonts/stack-sans-notch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>#maps,#reasons,#holds,#bars,.grid-table,.sec__body .key{display:none!important}</style></noscript>
+<script type="module" src="../js/main.js"></script>
+<script type="module" src="../js/report.js"></script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top-bar">
+  <a class="logo" href="../" aria-label="Regrasp home">
+    <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M26 3h12v8.5L56.5 21a5 5 0 0 1 2.5 4.3V46a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V28.5L32 20 16 28.5V46a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V25.3A5 5 0 0 1 7.5 21L26 11.5z"/><rect class="logo__block" x="19.4" y="33.5" width="25.2" height="25.2" rx="2.5"/></svg>
+    <svg class="logo__word" aria-hidden="true"><use href="../assets/brand.svg#word"/></svg>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../#how">How it works</a>
+    <a href="../#kit">Capture kit</a>
+    <a href="../#rooms">Test rooms</a>
+    <a href="./" aria-current="page">Sample report</a>
+    <a href="../why/">Why recovery</a>
+    <a class="btn nav__cta" href="../#brief">Start a brief</a>
+  </nav>
+  <a class="btn btn--small top__cta" href="../#brief">Start a brief</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="menu__bars" aria-hidden="true"></span><span class="menu__label">Menu</span></button>
+</header>
+
+<main id="main" class="page report">
+  <noscript><p class="wrap" style="padding-top:28px">The maps, charts and tables in this report need JavaScript. The text is all here.</p></noscript>
+
+  <div class="wrap report__head">
+    <div>
+      <p class="badge">Sample report</p>
+      <h1>Mug to shelf, two arms</h1>
+    </div>
+    <dl class="facts">
+      <div><dt>Robot</dt><dd>Two arms with parallel grippers, one head camera, two wrist cameras</dd></div>
+      <div><dt>Policy</dt><dd>Vision-language-action model, trained on 900 clean demonstrations</dd></div>
+      <div><dt>Task</dt><dd>Pick a mug up off the worktop and stand it on the shelf</dd></div>
+      <div><dt>Room</dt><dd>Kitchen</dd></div>
+      <div><dt>Work done</dt><dd>9 weeks, <span data-n="all">7,740</span> tries on the real robot</dd></div>
+    </dl>
+  </div>
+
+  <div class="split">
+    <div><h2>First test</h2><b data-n="before.rate">23%</b><p>of <span data-n="tries">2,970</span> tries ended with the mug on the shelf</p></div>
+    <div><h2>After the fix</h2><b data-n="after.rate">87%</b><p>of <span data-n="tries">2,970</span> tries, with the scorer unaware which policy was running</p></div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" aria-labelledby="r-short">
+      <h2 id="r-short">The short version</h2>
+      <ul class="sec__body list prose">
+        <li>The first policy works close to where it was trained and nowhere else. With the mug within 6 cm of that spot it succeeded <span data-n="near">85%</span> of the time. Past 12 cm it succeeded <span data-n="far">1%</span> of the time.</li>
+        <li>It never tried again. In <span data-n="before.miss">2,286</span> misses there wasn’t one second attempt. Every demonstration it learned from was clean, so it had none to copy.</li>
+        <li>After training on recoveries, the area that works grew from <span data-n="area.before.0">28%</span> to <span data-n="area.after.0">90%</span> with the handle straight, and from <span data-n="area.before.90">7%</span> to <span data-n="area.after.90">78%</span> with it turned 90°.</li>
+        <li>Most of that gain is second tries. Success on the first try only moved from <span data-n="before.first">23%</span> to <span data-n="after.first">30%</span>. If speed matters to you, work on that next.</li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="r-where">
+      <h2 id="r-where">Where it breaks</h2>
+      <div class="sec__body">
+        <p>We moved the mug in 3 cm steps to 99 spots marked with tape, with the handle at three angles, and ran ten tries at each. Each square below is one spot. The trained spot is in the middle and the robot is at the bottom.</p>
+        <p>The large number is the share of spots that worked at least 8 times in 10.</p>
+        <ul class="key"><li class="key__first">First try</li><li class="key__second">Second try</li><li class="key__miss">Missed</li></ul>
+      </div>
+      <div class="sec__wide" id="maps">
+        <h3>First test</h3>
+        <div class="maps" id="maps-before"></div>
+        <h3>After the fix</h3>
+        <div class="maps" id="maps-after"></div>
+        <div class="maps__foot">
+          <p><span id="maps-how">Point at</span> a square for its count, or download them all.</p>
+          <button class="btn btn--line btn--small report__get" type="button" id="csv">Download the counts (CSV)</button>
+        </div>
+        <details class="counts"><summary>Show every count as a table</summary><p>Tries that worked, out of ten.</p><div class="counts__scroll" id="counts" tabindex="0" role="region" aria-label="Counts for every mug position"></div></details>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="r-why">
+      <h2 id="r-why">Why it missed</h2>
+      <div class="sec__body">
+        <p>Two people watched each of the <span data-n="before.miss">2,286</span> misses on the first set of maps and gave it one cause. Where they disagreed, a third decided.</p>
+        <div class="reasons" id="reasons"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="r-else">
+      <h2 id="r-else">What else we moved</h2>
+      <div class="sec__body">
+        <p>One thing at a time, with everything else left on the trained spot. The bars show how far each could go before success fell below 8 in 10. The mug figures come from the maps above. For the shelf, the lights and the camera we ran 50 tries at each of four steps.</p>
+        <ul class="key"><li class="key__old">First test</li><li class="key__new">After the fix</li></ul>
+        <div class="holds" id="holds"></div>
+        <p><b>The camera is the exception.</b> More data won’t fix it. Have the robot measure the head camera’s position again each time it starts up. That’s a day’s work, and cheaper than training around it.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="r-rec">
+      <h2 id="r-rec">What we recorded</h2>
+      <div class="sec__body">
+        <p>Four people spent a day acting out ways back from the misses above. We solved each recording for your robot’s joints and removed <span data-n="dropped">113</span> it couldn’t have made: <span data-n="drop.speed">58</span> moved a joint too fast, <span data-n="drop.reach">34</span> were out of reach and <span data-n="drop.collision">21</span> would have hit something.</p>
+        <table class="grid-table">
+          <thead><tr><th scope="col">Starting from</th><th scope="col" class="n">Recorded</th><th scope="col" class="n">Fit your robot</th><th scope="col" class="n opt">After <span data-n="variations">35</span> variations</th></tr></thead>
+          <tbody id="recorded"></tbody>
+          <tfoot><tr id="recorded-sum"></tr></tfoot>
+        </table>
+        <p>You trained the new policy on your 900 demonstrations plus the <span data-n="varied">39,445</span> varied recoveries.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="r-blind">
+      <h2 id="r-blind">The blind re-test</h2>
+      <div class="sec__body">
+        <p>We ran the first test again with the new policy, and shuffled in <span data-n="again.tries">600</span> tries of the old one. The people resetting the mug and scoring the tries weren’t told which was running.</p>
+        <p>The old policy scored <span data-n="again.rate">24%</span> this time, about what it did before. That tells us the room and the robot hadn’t changed, so the difference comes from the policy.</p>
+        <div class="bars" id="bars"></div>
+        <ul class="key"><li class="key__first">First try</li><li class="key__second">Second try</li><li class="key__miss">Missed</li></ul>
+        <p>The ranges are 95% intervals. A gap this wide isn’t luck.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="r-limits">
+      <h2 id="r-limits">What this covers</h2>
+      <ul class="sec__body list">
+        <li>One mug, in one kitchen.</li>
+        <li>Handle angle and mug position together. Everything else was moved one thing at a time.</li>
+        <li>Twelve days of re-testing on the same robot.</li>
+        <li>Two versions of the policy, old and new. Retrain, and the next one gets its own run.</li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="r-next">
+      <h2 id="r-next">What we’d do next</h2>
+      <ul class="sec__body list">
+        <li><b>Move the robot 8 cm closer.</b> Of the <span data-n="after.miss">393</span> tries that still missed, <span data-n="left.reach">163</span> were out of the arm’s reach. Data can’t fix that.</li>
+        <li><b>Work on the first try with the handle turned.</b> A second try saves the mug and adds about four seconds.</li>
+        <li><b>Then change the mug.</b> The same test with eight shapes shows how far the recoveries carry over to the rest of the cupboard.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="band--hold close"><div class="wrap">
+    <h2>Want one for your robot?</h2>
+    <p class="actions"><a class="btn" href="../#brief">Start a brief</a> <a class="btn btn--line" href="../#how">How it works</a></p>
+  </div></div>
+</main>
+<p class="float" id="float" hidden></p>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="foot__word" role="img" aria-label="Regrasp"><use href="../assets/brand.svg#word"/></svg>
+    <div class="foot__row">
+      <nav aria-label="Footer">
+        <a href="../#how">How it works</a><a href="../#rooms">Test rooms</a><a href="./">Sample report</a><a href="../why/">Why recovery</a><a href="../#brief">Start a brief</a><a data-mail hidden>Contact</a>
+      </nav>
+      <p>© <span data-year>2026</span> Regrasp</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
